@@ -20,6 +20,13 @@ def _get_permutations_rec(in_char_list, pos, prefix_list):
 
 
 def get_permutations(in_str: str) -> [str]:
+    """
+    Python concepts:
+    1. array[0:] returns a duplicate of the array.
+    2. But append() returns None and modifies in place.
+    :param in_str:
+    :return:
+    """
     if not in_str or len(in_str) < 2:
         return [in_str]
 
