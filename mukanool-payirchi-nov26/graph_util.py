@@ -9,6 +9,9 @@ class GraphNode:
 
 
 class GraphWrapper:
+    """
+    It is a wrapper around the above node to store the distance
+    """
     def __init__(self, node: GraphNode, rank: int):
         self.node = node
         self.rank = rank
@@ -16,11 +19,10 @@ class GraphWrapper:
 
 def find_distance(start: GraphNode, target: GraphNode) -> int:
     """
-    Small design philosophy variation to prevent re-processing nodes:
+    Small design philosophy variation to prevent re-processing nodes:  visited vs queue_added.
 
-    visited vs queue_added.
     A queue_added node is still processed, but not again added into the queue.
-    You were thinking of visited = processed, don't even process it again
+    You were thinking of saving a node's state as visited = processed
 
     This distinction relevant in the context of a single node having several ancestors,
     especially in the same level.
@@ -53,7 +55,7 @@ def find_distance(start: GraphNode, target: GraphNode) -> int:
                     # api mistake => queue_added.append(wrapper.node)
                     queue_added.add(child)
 
-    # unable to reach target
+    # Concept Missed: unable to reach target
     return -1
 
 

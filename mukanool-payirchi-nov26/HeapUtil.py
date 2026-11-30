@@ -7,7 +7,7 @@ class MinHeap:
     def __init__(self, size):
         self.store = []
         self.size = size
-        # crucial mistake - last index will be at 0 in an empty queue
+        # crucial mistake - last index will have to be lower than 0 in an empty queue
         self.last_index = -1
 
     def _correct_down(self, index):
@@ -22,6 +22,7 @@ class MinHeap:
         if left_index > self.last_index:
             return
 
+        # find the smaller branch - child
         smaller_index = left_index
 
         right_index = 2 * index + 2
@@ -33,6 +34,7 @@ class MinHeap:
             temp = self.store[smaller_index]
             self.store[smaller_index] = self.store[index]
             self.store[index] = temp
+            # recursion goes down 1 branch only
             self._correct_down(smaller_index)
 
     def dequeue(self) -> "int|None":
@@ -58,6 +60,11 @@ class MinHeap:
         return output
 
     def _bubble_up(self):
+        """
+        Correct the heap property from a child to its ancestors,
+        bottom to top
+        :return:
+        """
 
         i = self.last_index
         while i > 0:

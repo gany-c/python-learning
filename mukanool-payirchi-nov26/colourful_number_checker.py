@@ -43,6 +43,13 @@ def _check_colorful_for_width(dig_list: [int], width, product_set: {int}) -> boo
 
 
 def check_colorful(in_number: int) -> bool:
+    """
+    A number is considered colorful if the product of any set of contiguous digits
+    is not equal to any digit.
+
+    :param in_number:
+    :return:
+    """
 
     dig_list = _get_digits(in_number)
     if len(dig_list) == 1:

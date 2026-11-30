@@ -1,0 +1,18 @@
+1. Actual Tech Screen - got to know that i cleared it:
+    1. Depth Sum - Arrays can hold recursively more arrays or integers. Create a function which calculates a weighted sum of numbers; the nesting level = depth. Mutliply value of nested elements by depth
+        1. solved it, even suggested an optimization in terms of multiplication
+    2. Code Checker - i18n == internationalization, f6k == facebook.
+        1. Got the overall idea right, created a recursive function .
+        2. There was a bug that you didn't catch; you traverse the code string char by char. If the character is a number, you have to find the full number.
+    3. Behavioral
+        1. What happens if a project is not delivered on time?
+            1. You jokingly said that happens all the time, there are unknowns, there are juniors underestimating etc.
+            2. 3 types - Op readiness, internal client, external client
+            3. Op readiness is clear tasks, but no compromise
+            4. Other 2, find the MVP and what to prioritize.
+                1. If we don't have time, check for backup alternatives e.g. where you can mock or give static or stale data
+        2. Disagree and Commit
+            1. BPAA - built a prototype, spoke to customers
+            2. Trending Page in Walmart - Cassandra vs Cache and RDBMS
+        3. Barrier - Aren't the above barriers?
+            1. The utterance id migration in Alexa, you started with the problem.. but didn't know how to complete it..i.e. what was the solution to date and device not being available after migration?

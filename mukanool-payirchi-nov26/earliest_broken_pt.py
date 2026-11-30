@@ -1,8 +1,7 @@
-from typing import List
-
-
-def find_breaking_pt(in_list: List, start: int, end: int) -> int:
+def find_breaking_pt(in_list: [str], start: int, end: int) -> int:
     """
+    Variation of binary search
+
     :param in_list: list of app build statuses, either passed or broken
     :param start: start of range to check
     :param end: end of range to check

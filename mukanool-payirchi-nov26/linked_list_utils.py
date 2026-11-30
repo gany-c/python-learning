@@ -13,6 +13,10 @@ def detect_loops(head: ListNode) -> bool:
     walker = head
 
     while runner:
+        """
+        Increment the runner first and walker next.
+        That makes the check simpler.
+        """
 
         runner = runner.next
         if not runner:

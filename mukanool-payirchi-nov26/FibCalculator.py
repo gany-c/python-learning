@@ -1,4 +1,7 @@
 class FibCalculator:
+    """
+    Demonstrates recursion with memoization
+    """
 
     def __init__(self):
         self._memo_map = {}

@@ -6,6 +6,11 @@ class TreeNode:
 
 
 def find_height(head: TreeNode) -> int:
+    """
+    Find the height of any binary tree - not BST specifically
+    :param head:
+    :return:
+    """
 
     if head:
         return 1 + max(find_height(head.left), find_height(head.right))
@@ -14,6 +19,13 @@ def find_height(head: TreeNode) -> int:
 
 
 def insert_bst(head: TreeNode, node: TreeNode):
+    """
+    Insert a node into a binary search tree
+
+    :param head:
+    :param node:
+    :return:
+    """
 
     if not head:
         return

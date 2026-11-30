@@ -1,4 +1,9 @@
 class ListNode:
+    """
+    This is a Linked List with 2 ptrs:
+    1. next as usual
+    2. random, pointing to some random node in the list, can be None
+    """
 
     def __init__(self, in_val):
         self.val: int = in_val
@@ -7,7 +12,12 @@ class ListNode:
 
 
 def clone_list_with_random_ptrs(head: ListNode) -> ListNode:
-    # map of linked list nodes to their index positions
+    """
+    Deep clone a linked list of the above type
+    :param head:
+    :return:
+    """
+    # 1. Construct a map of linked list nodes to their index positions
     node_to_index_dict = {}
     # array of linked list nodes
     node_list = []
@@ -21,7 +31,7 @@ def clone_list_with_random_ptrs(head: ListNode) -> ListNode:
         curr = curr.next_ptr
         i = i + 1
 
-    # for each node, create a mapping of its index to where the random pointer points
+    # 2. for each node, create a mapping of its index to where the random pointer points
     node_index_to_random_index_dict = {}
 
     for index, node in enumerate(node_list):
@@ -35,13 +45,13 @@ def clone_list_with_random_ptrs(head: ListNode) -> ListNode:
 
         node_index_to_random_index_dict[index] = rand_node_index
 
+    # 3. start constructing the cloned list
     out_head = None
     out_curr = None
     i = 0
     out_index_to_node_dict = {}
 
-    # first create the linear linked list,
-    # also create a mapping of index to nodes
+    # 4. first create the linear linked list - also create a mapping of index to nodes
     for index, node in enumerate(node_list):
 
         cloned_node = ListNode(node.val)
@@ -57,7 +67,7 @@ def clone_list_with_random_ptrs(head: ListNode) -> ListNode:
 
     out_curr = out_head
     i = 0
-    # Set the random pointers
+    # 5. Set the random pointers in the cloned list
     while out_curr:
         random_index = node_index_to_random_index_dict[i]
         if random_index > -1:
