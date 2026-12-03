@@ -34,6 +34,7 @@ def _check_code_rec(code: str, code_index: int, target: str, target_index: int) 
             # code and target don't match in terms of length
             return False
     else:
+        # All termination conditions have to be checked once we process digits as well
         code_num, new_code_index = _process_num_part(code, code_index)
         # g1d, god = pointers are at 1 and o; you get back 1; so you move from o to d
         # g3t, great = pointers are at 3 and r; you get back 3, so you move from 3 to t
