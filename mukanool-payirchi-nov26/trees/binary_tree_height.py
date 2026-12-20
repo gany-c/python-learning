@@ -5,6 +5,42 @@ class TreeNode:
         self.right = None
 
 
+def inorder(head: TreeNode):
+
+    if not head:
+        return
+    else:
+        inorder(head.left)
+        print(head.val)
+        inorder(head.right)
+
+
+def print_levels(head: TreeNode):
+
+    if not head:
+        return
+    else:
+        curr_level = []
+        curr_level.append(head)
+
+        while curr_level:
+            display_str = ""
+            next_level = []
+            for node in curr_level:
+                display_str = display_str + str(node.val) + ", "
+
+                if node.left:
+                    next_level.append(node.left)
+
+                if node.right:
+                    next_level.append(node.right)
+
+            # mistake made, you forgot about the upper while loop
+            # you had put both of the below inside the inner for loop
+            curr_level = next_level
+            print(display_str)
+
+
 def find_height(head: TreeNode) -> int:
     """
     Find the height of any binary tree - not BST specifically
@@ -42,4 +78,18 @@ def insert_bst(head: TreeNode, node: TreeNode):
                 head.right = node
 
 
+if __name__ == "__main__":
+
+    head = TreeNode(5)
+    insert_bst(head, TreeNode(6))
+    insert_bst(head, TreeNode(4))
+    print(find_height(head))
+    insert_bst(head, TreeNode(2))
+    insert_bst(head, TreeNode(3))
+    insert_bst(head, TreeNode(1))
+    print(find_height(head))
+    print("==============")
+    inorder(head)
+    print("==============")
+    print_levels(head)
 
