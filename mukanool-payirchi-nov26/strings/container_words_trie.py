@@ -1,5 +1,8 @@
 """Find container words using a combined trie and substring scanning."""
 
+# TODO: Fully understand this trie-based approach and learn why it is superior
+# to brute-force word-to-word comparison (O(n^2 * word length)).
+
 from typing import List
 
 
